@@ -162,5 +162,6 @@ try {
             jsonResponse(['error' => 'Unknown API action'], 400);
     }
 } catch (PDOException $e) {
+    error_log('MOTO GRID database error: ' . $e->getMessage());
     jsonResponse(['error' => 'Database unavailable. Check server environment variables and database setup.'], 503);
 }
