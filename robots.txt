@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-PUBLIC-DOMAIN.example/sitemap.xml
+Sitemap: https://motogrid-89tc.onrender.com/sitemap.xml
