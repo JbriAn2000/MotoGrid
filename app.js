@@ -1,8 +1,8 @@
 const MOTORCYCLES = [
-  { id:"xtz125", brand:"Yamaha", model:"XTZ 125", type:"Dual Sport", engine:"125cc", price:82000, daily:980, roi:"14.3%", progress:68, featured:true, image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85", description:"A lightweight dual-sport engineered for both urban streets and off-road escapes. Virtual reward model optimized for consistent demo performance." },
-  { id:"crf150l", brand:"Honda", model:"CRF150L", type:"Dual Sport", engine:"149cc", price:98000, daily:1180, roi:"14.5%", progress:74, featured:true, image:"https://images.unsplash.com/photo-1558981359-219d6364c9c8?auto=format&fit=crop&w=900&q=85", description:"Trail-ready agility with an approachable engine and premium riding feel. A balanced virtual asset for the growing demo garage." },
-  { id:"crf300l", brand:"Honda", model:"CRF300L", type:"Dual Sport", engine:"286cc", price:178000, daily:1890, roi:"12.7%", progress:82, image:"https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=85", description:"A versatile machine combining trail capability with long-range comfort and responsive road manners." },
-  { id:"wr155r", brand:"Yamaha", model:"WR155R", type:"Dual Sport", engine:"155cc", price:112000, daily:1320, roi:"14.1%", progress:76, image:"https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=900&q=85", description:"Purpose-built for technical terrain, with a lively engine and high-mounted riding position." },
+  { id:"xtz125", brand:"Yamaha", model:"XTZ 125", type:"Dual Sport", engine:"125cc", price:82000, daily:980, roi:"14.3%", progress:68, featured:true, image:"assets/XTZ125.webp", description:"A lightweight dual-sport engineered for both urban streets and off-road escapes. Virtual reward model optimized for consistent demo performance." },
+  { id:"crf150l", brand:"Honda", model:"CRF150L", type:"Dual Sport", engine:"149cc", price:98000, daily:1180, roi:"14.5%", progress:74, featured:true, image:"assets/CRF150L.jpg", description:"Trail-ready agility with an approachable engine and premium riding feel. A balanced virtual asset for the growing demo garage." },
+  { id:"crf300l", brand:"Honda", model:"CRF300L", type:"Dual Sport", engine:"286cc", price:178000, daily:1890, roi:"12.7%", progress:82, image:"assets/CRF300L.avif", description:"A versatile machine combining trail capability with long-range comfort and responsive road manners." },
+  { id:"wr155r", brand:"Yamaha", model:"WR155R", type:"Dual Sport", engine:"155cc", price:112000, daily:1320, roi:"14.1%", progress:76, image:"assets/WR150L.jpg", description:"Purpose-built for technical terrain, with a lively engine and high-mounted riding position." },
   { id:"klx150", brand:"Kawasaki", model:"KLX150", type:"Dual Sport", engine:"144cc", price:105000, daily:1260, roi:"14.4%", progress:71, image:"https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=900&q=85", description:"Compact, dependable and ready for dirt roads. A strong virtual rider favorite with consistent demo yields." },
   { id:"r15", brand:"Yamaha", model:"R15", type:"Sport", engine:"155cc", price:125000, daily:1450, roi:"13.9%", progress:79, image:"https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=900&q=85", description:"Track-inspired styling, sharp aerodynamics and a rev-happy engine for spirited virtual performance." },
   { id:"click160", brand:"Honda", model:"Click 160", type:"Scooter", engine:"157cc", price:92000, daily:1050, roi:"13.7%", progress:66, image:"https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=900&q=85", description:"Premium urban mobility with efficient performance and modern convenience for everyday city rides." },
@@ -124,7 +124,8 @@ function renderMarketplace() {
   grid.innerHTML = filtered.map(bike => {
     const active = state.activated.includes(bike.id);
     return `<article class="bike-card">
-      <div class="bike-image" style="background-image:url('${bike.image}')">
+      <div class="bike-image">
+        <img src="${bike.image}" alt="${bike.brand} ${bike.model}" loading="lazy">
         ${bike.featured ? '<span class="featured-ribbon">FEATURED RIDE</span>' : ""}
       </div>
       <div class="bike-body">
@@ -202,7 +203,8 @@ function renderGarage() {
     grid.innerHTML = bikes.map((bike,index) => {
       const date = new Date(Date.now() - index * 86400000);
       return `<article class="garage-card">
-        <div class="garage-card-top" style="background-image:url('${bike.image}')" data-id="${bike.id}">
+        <div class="garage-card-top" data-id="${bike.id}">
+          <img src="${bike.image}" alt="${bike.brand} ${bike.model}" loading="lazy">
           <span class="status-pill">ACTIVE</span>
         </div>
         <div class="garage-card-body">
@@ -227,7 +229,7 @@ function openModal(id) {
   const bike = MOTORCYCLES.find(item => item.id === id);
   if (!bike) return;
   modalBikeId = id;
-  document.getElementById("modalImage").style.backgroundImage = `url('${bike.image}')`;
+  document.getElementById("modalImage").innerHTML = `<img src="${bike.image}" alt="${bike.brand} ${bike.model}">`;
   document.getElementById("modalBrand").textContent = bike.brand.toUpperCase();
   document.getElementById("modalTitle").textContent = bike.model;
   document.getElementById("modalSpecs").innerHTML = `

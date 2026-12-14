@@ -66,10 +66,10 @@ CREATE TABLE IF NOT EXISTS demo_transactions (
 );
 
 INSERT INTO motorcycles (brand, model_name, engine_displacement, motorcycle_type, virtual_price, daily_reward, estimated_roi, image_url, description, is_featured) VALUES
-('Yamaha','XTZ 125','125cc','Dual Sport',82000,980,14.30,'https://images.unsplash.com/photo-1558981806-ec527fa84c39','A lightweight dual-sport demo motorcycle.',TRUE),
-('Honda','CRF150L','149cc','Dual Sport',98000,1180,14.50,'https://images.unsplash.com/photo-1558981359-219d6364c9c8','Trail-ready agility in a fictional garage asset.',TRUE),
-('Honda','CRF300L','286cc','Dual Sport',178000,1890,12.70,'https://images.unsplash.com/photo-1558981403-c5f9899a28bc','A versatile dual-sport demo motorcycle.',FALSE),
-('Yamaha','WR155R','155cc','Dual Sport',112000,1320,14.10,'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87','Purpose-built for fictional technical terrain.',FALSE),
+('Yamaha','XTZ 125','125cc','Dual Sport',82000,980,14.30,'assets/XTZ125.webp','A lightweight dual-sport demo motorcycle.',TRUE),
+('Honda','CRF150L','149cc','Dual Sport',98000,1180,14.50,'assets/CRF150L.jpg','Trail-ready agility in a fictional garage asset.',TRUE),
+('Honda','CRF300L','286cc','Dual Sport',178000,1890,12.70,'assets/CRF300L.avif','A versatile dual-sport demo motorcycle.',FALSE),
+('Yamaha','WR155R','155cc','Dual Sport',112000,1320,14.10,'assets/WR150L.jpg','Purpose-built for fictional technical terrain.',FALSE),
 ('Kawasaki','KLX150','144cc','Dual Sport',105000,1260,14.40,'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f','A compact dirt-ready demo motorcycle.',FALSE),
 ('Yamaha','R15','155cc','Sport',125000,1450,13.90,'https://images.unsplash.com/photo-1609630875171-b1321377ee65','A track-inspired fictional garage asset.',FALSE),
 ('Honda','Click 160','157cc','Scooter',92000,1050,13.70,'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838','Premium urban mobility in demo form.',FALSE),

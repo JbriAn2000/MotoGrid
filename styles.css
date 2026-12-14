@@ -86,7 +86,7 @@ button { cursor: pointer; }
 @keyframes reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
 
 .hero-card { position: relative; height: 300px; margin-top: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #171a18; }
-.hero-image { position: absolute; inset: 0; background: url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1600&q=85") 68% 58%/cover no-repeat; filter: saturate(.65) contrast(1.06); transform: scale(1.01); }
+.hero-image { position: absolute; inset: 0; background: url("assets/XTZ125.webp") 72% 54%/contain no-repeat, linear-gradient(135deg,#151915,#090b09); transform: scale(.96); }
 .hero-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,8,.98) 0%, rgba(7,9,8,.82) 36%, rgba(7,9,8,.12) 75%), linear-gradient(0deg, rgba(7,9,8,.45), transparent 50%); }
 .hero-content { position: relative; z-index: 2; padding: 38px 42px; }
 .hero-label { display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: 9px; letter-spacing: 1.5px; font-weight: 800; }
@@ -155,7 +155,9 @@ button { cursor: pointer; }
 .market-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
 .bike-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: .28s ease; }
 .bike-card:hover { transform: translateY(-5px); border-color: rgba(168,255,53,.28); box-shadow: 0 18px 35px rgba(0,0,0,.22); }
-.bike-image { position: relative; height: 180px; background-size: cover; background-position: center; }
+.bike-image { position: relative; height: 180px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(145deg,#1b201d,#0d100e); }
+.bike-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 10px 14px 2px; transition: transform .28s ease; }
+.bike-card:hover .bike-image img { transform: scale(1.04); }
 .bike-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,12,11,.8), transparent 55%); }
 .featured-ribbon { position: absolute; z-index: 2; left: 10px; top: 10px; height: 22px; display: flex; align-items: center; border: 1px solid rgba(168,255,53,.28); border-radius: 20px; padding: 0 8px; color: var(--green); background: rgba(8,10,9,.75); backdrop-filter: blur(8px); font-size: 7px; font-weight: 800; letter-spacing: .8px; }
 .bike-body { padding: 14px; }
@@ -178,7 +180,8 @@ button { cursor: pointer; }
 .garage-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .garage-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: .25s; }
 .garage-card:hover { border-color: rgba(168,255,53,.2); }
-.garage-card-top { height: 150px; position: relative; background-size: cover; background-position: center; cursor: pointer; }
+.garage-card-top { height: 150px; position: relative; display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg,#1b201d,#0d100e); cursor: pointer; }
+.garage-card-top img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 8px 16px 2px; }
 .garage-card-top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,11,10,.85), transparent 55%); }
 .garage-card-top .status-pill { position: absolute; z-index: 2; right: 10px; top: 10px; height: 22px; display: flex; align-items: center; gap: 5px; border-radius: 20px; padding: 0 8px; background: rgba(8,10,9,.78); color: var(--green); font-size: 8px; font-weight: 800; }
 .status-pill::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 7px var(--green); }
@@ -244,7 +247,8 @@ th, td { padding: 0 16px; }
 .modal-backdrop.open .bike-modal { transform: scale(1); }
 .modal-close { position: absolute; z-index: 3; right: 12px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: white; background: rgba(8,10,9,.72); }
 .modal-close svg { width: 15px; }
-.modal-image { background-size: cover; background-position: center; }
+.modal-image { display: grid; place-items: center; overflow: hidden; background: linear-gradient(145deg,#1b201d,#0d100e); }
+.modal-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 18px; }
 .modal-content { padding: 42px 34px 28px; }
 .modal-content h2 { margin: 6px 0 20px; font: 700 30px "Space Grotesk"; }
 .modal-specs { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
@@ -259,7 +263,7 @@ th, td { padding: 0 16px; }
 
 .welcome-screen { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; overflow: hidden; background: #050706; transition: opacity .7s ease, transform .7s cubic-bezier(.7,0,.2,1); }
 .welcome-screen.leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
-.welcome-bg { position:absolute; inset:0; background: linear-gradient(90deg, rgba(4,7,5,.98) 0%, rgba(4,7,5,.74) 43%, rgba(4,7,5,.12) 100%), url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1800&q=90") 72% center/cover; filter:saturate(.75) contrast(1.12); animation:welcomeZoom 14s ease-in-out infinite alternate; }
+.welcome-bg { position:absolute; inset:0; background: linear-gradient(90deg, rgba(4,7,5,.98) 0%, rgba(4,7,5,.74) 43%, rgba(4,7,5,.12) 100%), url("assets/XTZ125.webp") 72% center/contain no-repeat, #090b09; filter:saturate(.75) contrast(1.12); animation:welcomeZoom 14s ease-in-out infinite alternate; }
 .welcome-bg::after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 72% 55%, rgba(168,255,53,.18), transparent 21rem); mix-blend-mode:screen; }
 .welcome-grid { position:absolute; inset:0; opacity:.12; background-image:linear-gradient(rgba(168,255,53,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(168,255,53,.12) 1px,transparent 1px); background-size:54px 54px; mask-image:linear-gradient(90deg,black,transparent 70%); }
 .loading-line { position:absolute; z-index:3; left:0; top:0; height:2px; background:var(--green); box-shadow:0 0 15px var(--green); animation:loading 2.2s cubic-bezier(.2,.7,.2,1) forwards; }
